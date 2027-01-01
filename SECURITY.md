@@ -10,7 +10,7 @@ channel before sharing sensitive details.
 
 Include the version or full commit, a minimal reproduction, the expected
 behavior and the impact. Remove credentials, private paths and personal data.
-State whether the problem also occurs on `master` if you can test safely.
+State whether the problem also occurs on `main` if you can test safely.
 
 ## What to include
 

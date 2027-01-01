@@ -1,7 +1,7 @@
 name: Dependency policy
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
   schedule:
     - cron: '15 2 * * 1'
 

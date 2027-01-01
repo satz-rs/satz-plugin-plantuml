@@ -27,10 +27,10 @@ and the [security policy](SECURITY.md).
 
 ## Prepare a release
 
-Each push to `master` runs [Release PR](.github/workflows/release-pr.yml).
+Each push to `main` runs [Release PR](.github/workflows/release-pr.yml).
 When changes qualify for a release, release-plz opens or updates the release
 pull request. To retry, choose **Actions → Release PR → Run workflow** and
-select `master`.
+select `main`.
 
 The GitHub App needs write access to contents and pull requests in this
 repository. Set `APP_ID` to its client ID and `APP_PRIVATE_KEY` to its private key in Actions secrets.
