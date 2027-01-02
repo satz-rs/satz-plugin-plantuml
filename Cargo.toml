@@ -1,6 +1,6 @@
 [package]
 name = "satz-plugin-plantuml"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "PlantUML diagrams for Satz, from a server you choose."
 repository = "https://github.com/satz-rs/satz-plugin-plantuml"
