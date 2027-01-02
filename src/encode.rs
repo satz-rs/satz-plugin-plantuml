@@ -3,7 +3,7 @@ use miniz_oxide::deflate::compress_to_vec;
 
 const PLANTUML: &[u8; 64] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
 
-pub fn plantuml(source: &str) -> String {
+pub(super) fn plantuml(source: &str) -> String {
     let bytes = compress_to_vec(source.as_bytes(), 9);
     let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
     for chunk in bytes.chunks(3) {
