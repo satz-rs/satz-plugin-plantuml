@@ -11,7 +11,7 @@ use satz_wit::bindings::diagram::*;
 
 satz_wit::embed_manifest!();
 
-pub struct PlantUml;
+struct PlantUml;
 
 impl Guest for PlantUml {
     fn describe_diagram(block: CodeBlock, settings: Option<Metadata>) -> Result<Delivery, Problem> {
@@ -27,6 +27,8 @@ impl Guest for PlantUml {
         request::describe(settings, &block.source, block.format.as_deref())
     }
 }
+// Check the typed entry point on native builds too.
+const _: fn(CodeBlock, Option<Metadata>) -> Result<Delivery, Problem> = PlantUml::describe_diagram;
 satz_wit::export_capabilities!(@typed PlantUml);
 
 fn problem<T>(code: &'static str, message: impl Into<String>) -> Result<T, Problem> {
