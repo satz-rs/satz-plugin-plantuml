@@ -97,6 +97,10 @@ Cargo may hard-link the output. The copy gives Satz a standalone file to install
 
 ## Verify a release
 
+Verify the signature and provenance of `satz-plugin-plantuml.wasm.gz` before
+unpacking it. The SHA-256 below identifies the download. `MODULE` points
+to the uncompressed file for installation.
+
 Use GitHub CLI and Cosign in an empty directory. Set `TAG` to the release tag
 and `COMMIT` to the full commit ID you reviewed. Stop if either check fails.
 
@@ -106,6 +110,8 @@ set -eu
 repo=satz-rs/satz-plugin-plantuml
 workflow="$repo/.github/workflows/artifacts.yml"
 file=satz-plugin-plantuml.wasm
+assets=$(gh release view "$TAG" --repo "$repo" --json assets --jq '.assets[].name')
+if printf '%s\n' "$assets" | grep -Fxq "$file.gz"; then file="$file.gz"; fi
 gh release download "$TAG" --repo "$repo" -p "$file" -p "$file.sigstore.json"
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity "https://github.com/$workflow@refs/tags/$TAG" \
@@ -114,7 +120,10 @@ gh attestation verify "$file" --repo "$repo" \
   --signer-workflow "$workflow" --source-ref "refs/tags/$TAG" \
   --source-digest "$COMMIT" --deny-self-hosted-runners
 sha256sum "$file"
-export MODULE="$PWD/$file"
+case "$file" in
+  *.gz) gzip -dk "$file" ;;
+esac
+export MODULE="$PWD/${file%.gz}"
 ```
 
 ## Project
